@@ -73,4 +73,26 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     secs.forEach(function (s) { spy.observe(s); });
   }
+
+  // eased mouse-wheel scrolling; native scrolling is kept for reduced motion and keyboard use
+  if (!reduce) {
+    var tY = 0, pos = 0, anim = false;
+    var step = function () {
+      var d = tY - pos;
+      if (Math.abs(d) < 0.5) { pos = tY; window.scrollTo({ top: pos, behavior: 'instant' }); anim = false; return; }
+      pos += d * 0.1;
+      window.scrollTo({ top: pos, behavior: 'instant' });
+      requestAnimationFrame(step);
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      e.preventDefault();
+      var dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 32; else if (e.deltaMode === 2) dy *= window.innerHeight;
+      var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!anim) { pos = window.scrollY || 0; tY = pos; }
+      tY = Math.min(max, Math.max(0, tY + dy));
+      if (!anim) { anim = true; requestAnimationFrame(step); }
+    }, { passive: false });
+  }
 })();
