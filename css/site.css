@@ -74,9 +74,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 /* stack marquee */
 .marquee { overflow: hidden; margin-top: var(--space-xl); padding-block: var(--space-lg); -webkit-mask-image: linear-gradient(to right, transparent, var(--color-ink) 12%, var(--color-ink) 88%, transparent); mask-image: linear-gradient(to right, transparent, var(--color-ink) 12%, var(--color-ink) 88%, transparent); }
 .marquee { display: grid; gap: var(--space-sm); }
+.marquee__track { display: flex; gap: var(--space-sm); width: max-content; margin: 0; padding: 0; list-style: none; animation: slide 48s linear infinite; }
 .marquee__track--rev { animation-name: slide-rev; animation-duration: 56s; }
 @keyframes slide-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.marquee__track { display: flex; gap: var(--space-sm); width: max-content; margin: 0; padding: 0; list-style: none; animation: slide 48s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee__track li { flex: none; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-lg); font-weight: 500; letter-spacing: -0.035em; }
 @keyframes slide { to { transform: translateX(-50%); } }
